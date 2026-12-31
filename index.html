@@ -1,0 +1,705 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Surprise 🎂</title>
+
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+    min-height:100vh;
+    overflow:hidden;
+    background:#f8b8ca;
+    font-family:Arial,sans-serif;
+}
+
+/* Heading */
+.message {
+    position:absolute;
+    top:50%;
+    left:50%;
+    width:100%;
+    transform:translate(-50%,-50%);
+    text-align:center;
+    z-index:2;
+    animation:moveHeading 2s ease-in-out 6s forwards;
+}
+
+h1 {
+    color:white;
+    font-size:clamp(3rem,10vw,7rem);
+    font-weight:900;
+    line-height:1.05;
+    letter-spacing:3px;
+}
+
+.subtitle {
+    color:white;
+    font-size:1.2rem;
+    margin-top:16px;
+    animation:hideSubtitle 1s ease 6s forwards;
+}
+
+@keyframes moveHeading {
+    to {
+        top:8px;
+        transform:translateX(-50%) scale(.22);
+        transform-origin:top center;
+    }
+}
+@keyframes hideSubtitle { to {opacity:0;} }
+
+/* Poppers */
+.popper {
+    position:absolute;
+    width:48px;
+    height:70px;
+    z-index:5;
+    transform:rotate(var(--rotation));
+    animation:disappear 2s ease-in forwards;
+    animation-delay:var(--delay);
+    pointer-events:none;
+}
+
+.cone {
+    position:absolute;
+    bottom:0;
+    left:5px;
+    width:38px;
+    height:65px;
+    background:var(--color);
+    clip-path:polygon(0 0,100% 0,50% 100%);
+}
+
+.rim {
+    position:absolute;
+    top:0;
+    left:3px;
+    width:42px;
+    height:10px;
+    background:white;
+    border:3px solid var(--color);
+    border-radius:50%;
+}
+
+@keyframes disappear {
+    0% {opacity:1;transform:rotate(var(--rotation)) scale(1);}
+    100% {opacity:0;transform:rotate(var(--rotation)) scale(.1);}
+}
+
+/* Confetti */
+.confetti {
+    position:fixed;
+    width:7px;
+    height:11px;
+    z-index:20;
+    pointer-events:none;
+    animation:burst 1.8s ease-out forwards;
+}
+
+@keyframes burst {
+    from {opacity:1;transform:translate(0,0) rotate(0);}
+    to {
+        opacity:0;
+        transform:translate(var(--x),var(--y)) rotate(600deg);
+    }
+}
+
+/* Cake */
+.cake-container {
+    position:absolute;
+    left:50%;
+    top:57%;
+    transform:translate(-50%,-50%);
+    width:300px;
+    height:330px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:flex-end;
+    opacity:0;
+    animation:cakeAppear 1.5s ease 8s forwards;
+}
+
+@keyframes cakeAppear {
+    from {opacity:0;transform:translate(-50%,-40%) scale(.5);}
+    to {opacity:1;transform:translate(-50%,-50%) scale(1);}
+}
+
+.candles {
+    display:flex;
+    gap:20px;
+    position:absolute;
+    top:60px;
+    z-index:4;
+}
+
+.candle {
+    width:13px;
+    height:65px;
+    border-radius:4px;
+    background:repeating-linear-gradient(
+        45deg,#fff 0px,#fff 5px,#ff5c91 5px,#ff5c91 10px
+    );
+    position:relative;
+}
+
+.flame {
+    position:absolute;
+    width:16px;
+    height:25px;
+    background:#ffb300;
+    border-radius:50% 50% 45% 45%;
+    top:-27px;
+    left:-2px;
+    box-shadow:0 0 15px #ffb300,0 0 30px #ff9800;
+    animation:flicker .4s infinite alternate;
+}
+
+@keyframes flicker {
+    from {transform:scale(1) rotate(-5deg);}
+    to {transform:scale(.85) rotate(5deg);}
+}
+
+.cake-top {
+    width:200px;
+    height:45px;
+    background:#fff0f5;
+    border-radius:50%;
+    position:absolute;
+    bottom:170px;
+    z-index:3;
+    border:3px solid #f48fb1;
+}
+
+.cake-middle {
+    width:200px;
+    height:70px;
+    background:#ff76a5;
+    border-radius:10px 10px 20px 20px;
+    position:absolute;
+    bottom:120px;
+    z-index:2;
+}
+
+.cake-bottom {
+    width:240px;
+    height:80px;
+    background:#ff4f87;
+    border-radius:12px 12px 25px 25px;
+    position:absolute;
+    bottom:50px;
+    z-index:1;
+}
+
+.icing {
+    position:absolute;
+    top:0;
+    width:100%;
+    height:20px;
+    background:#fff0f5;
+    border-radius:50%;
+}
+
+.icing::after {
+    content:"";
+    position:absolute;
+    width:100%;
+    height:15px;
+    top:5px;
+    background:#fff0f5;
+    clip-path:polygon(
+        0 0,100% 0,100% 60%,90% 100%,80% 60%,
+        70% 100%,60% 60%,50% 100%,40% 60%,
+        30% 100%,20% 60%,10% 100%,0 60%
+    );
+}
+
+.plate {
+    position:absolute;
+    bottom:30px;
+    width:270px;
+    height:18px;
+    background:white;
+    border-radius:50%;
+    box-shadow:0 5px 0 #e88ba9;
+}
+
+/* Blow button */
+#blowButton {
+    position:absolute;
+    top:85%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    padding:15px 30px;
+    border:none;
+    border-radius:30px;
+    background:white;
+    color:#ff4081;
+    font-size:17px;
+    font-weight:bold;
+    cursor:pointer;
+    box-shadow:0 5px 15px rgba(0,0,0,.12);
+    opacity:0;
+    animation:buttonAppear 1s ease 9s forwards;
+    z-index:30;
+}
+
+#blowButton:hover {
+    background:#ff4081;
+    color:white;
+}
+
+@keyframes buttonAppear {to {opacity:1;}}
+
+/* Smoke */
+.smoke {
+    position:fixed;
+    width:10px;
+    height:15px;
+    background:rgba(255,255,255,.55);
+    border-radius:50%;
+    filter:blur(5px);
+    pointer-events:none;
+    z-index:15;
+    animation:smokeRise 1.8s ease-out forwards;
+}
+
+@keyframes smokeRise {
+    0% {opacity:.65;transform:translate(0,0) scale(.6);}
+    45% {opacity:.4;transform:translate(7px,-28px) scale(1.5);}
+    100% {opacity:0;transform:translate(-7px,-65px) scale(2.2);}
+}
+
+/* Cake exit */
+.cake-container.cake-exit {
+    animation:cakeFlyUp 1.15s cubic-bezier(.55,.05,.8,.4) forwards;
+}
+
+@keyframes cakeFlyUp {
+    to {
+        opacity:0;
+        transform:translate(-50%,-165%) scale(.72) rotate(-5deg);
+    }
+}
+
+/* Birthday letter */
+#birthdayLetter {
+    position:fixed;
+    left:50%;
+    top:54%;
+    width:min(88vw,430px);
+    min-height:260px;
+    padding:30px 26px;
+    background:#fffafc;
+    border:3px solid #ff8fb3;
+    border-radius:18px;
+    box-shadow:0 16px 45px rgba(160,55,95,.22);
+    color:#9b4565;
+    text-align:center;
+    z-index:40;
+    opacity:0;
+    visibility:hidden;
+    transform:translate(-50%,-42%) scale(.65) rotate(-4deg);
+}
+
+#birthdayLetter.show {
+    visibility:visible;
+    animation:letterPop .85s cubic-bezier(.2,1.35,.45,1) forwards;
+}
+
+@keyframes letterPop {
+    0% {opacity:0;transform:translate(-50%,-42%) scale(.65) rotate(-4deg);}
+    70% {opacity:1;transform:translate(-50%,-54%) scale(1.04) rotate(1deg);}
+    100% {opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0);}
+}
+
+.letter-heart {
+    font-size:34px;
+    margin-bottom:8px;
+}
+
+#birthdayLetter h2 {
+    color:#f04f87;
+    font-size:clamp(1.5rem,6vw,2rem);
+    margin-bottom:14px;
+}
+
+#birthdayLetter p {
+    font-size:1.05rem;
+    line-height:1.65;
+}
+
+.letter-sign {
+    margin-top:18px;
+    color:#f04f87;
+    font-weight:bold;
+}
+
+#continueButton {
+    display:block;
+    margin:24px auto 0;
+    padding:13px 32px;
+    border:none;
+    border-radius:30px;
+    background:#f45b91;
+    color:white;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
+
+#continueButton:hover {
+    transform:scale(1.08);
+    background:#e94480;
+}
+
+/* This Year With You */
+#memoriesPage {
+    display:none;
+    position:fixed;
+    inset:0;
+    z-index:60;
+    overflow-y:auto;
+    overflow-x:hidden;
+    background:#fce4ec;
+    padding:55px 20px 40px;
+    text-align:center;
+}
+
+#memoriesPage.show {
+    display:block;
+    animation:pageAppear .8s ease forwards;
+}
+
+@keyframes pageAppear {
+    from {opacity:0;transform:translateY(20px);}
+    to {opacity:1;transform:translateY(0);}
+}
+
+.memories-heading {
+    color:#b83265;
+    font-family:Georgia,serif;
+    font-size:clamp(35px,7vw,60px);
+    margin-bottom:12px;
+}
+
+.memories-subtitle {
+    color:#986078;
+    font-size:16px;
+    line-height:1.6;
+    margin-bottom:38px;
+}
+
+.photo-gallery {
+    max-width:1050px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:25px;
+    align-items:start;
+}
+
+.photo-card {
+    background:#fff;
+    padding:12px 12px 20px;
+    border-radius:4px;
+    box-shadow:0 7px 20px rgba(130,50,80,.15);
+    transform:rotate(-2deg);
+    transition:transform .3s ease;
+}
+
+.photo-card:nth-child(even) {
+    transform:rotate(2deg);
+}
+
+.photo-card:nth-child(3n) {
+    transform:rotate(-1deg);
+}
+
+.photo-card:hover {
+    transform:rotate(0) translateY(-7px) scale(1.025);
+    z-index:2;
+}
+
+.photo-card img {
+    display:block;
+    width:100%;
+    height:270px;
+    object-fit:cover;
+    border-radius:2px;
+}
+
+.photo-caption {
+    color:#a64c70;
+    font-family:Georgia,serif;
+    font-size:15px;
+    margin-top:15px;
+}
+
+.memories-ending {
+    color:#b83265;
+    font-family:Georgia,serif;
+    font-size:clamp(20px,4vw,28px);
+    line-height:1.7;
+    margin:55px auto 20px;
+}
+
+@media(max-width:700px) {
+    .photo-gallery {
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:16px;
+    }
+
+    .photo-card {
+        padding:8px 8px 15px;
+    }
+
+    .photo-card img {
+        height:210px;
+    }
+}
+
+@media(max-width:420px) {
+    #memoriesPage {
+        padding:45px 13px 30px;
+    }
+
+    .photo-gallery {
+        grid-template-columns:1fr;
+        max-width:330px;
+        gap:22px;
+    }
+
+    .photo-card img {
+        height:300px;
+    }
+}
+
+@media(max-height:650px) {
+    .cake-container {
+        top:55%;
+        transform:translate(-50%,-50%) scale(.82);
+    }
+    #blowButton {top:88%;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ORIGINAL FIRST PAGE - UNCHANGED -->
+
+<div class="message">
+    <h1>HAPPY<br>BIRTHDAY<br>MOHITSIM!</h1>
+    <div class="subtitle">Wishing you the best day ever!</div>
+</div>
+
+<div class="cake-container">
+    <div class="candles">
+        <div class="candle"><div class="flame"></div></div>
+        <div class="candle"><div class="flame"></div></div>
+        <div class="candle"><div class="flame"></div></div>
+        <div class="candle"><div class="flame"></div></div>
+        <div class="candle"><div class="flame"></div></div>
+    </div>
+    <div class="cake-top"></div>
+    <div class="cake-middle"><div class="icing"></div></div>
+    <div class="cake-bottom"><div class="icing"></div></div>
+    <div class="plate"></div>
+</div>
+
+<button id="blowButton">Blow the Candles 🕯️</button>
+
+<!-- ORIGINAL BIRTHDAY LETTER - UNCHANGED -->
+
+<div id="birthdayLetter">
+    <div class="letter-heart">💌</div>
+    <h2>Happiest Birthday Love</h2>
+    <p>
+        I love you more than words can say. Happy birthday, my love!
+        I really wanted to be there with you today, but I hope we will be together soon to celebrate. I hope this year brings you all the happiness you deserve.
+        
+    </p>
+    <p class="letter-sign">Happy Birthday! 💗</p>
+    <button id="continueButton">Continue ✨</button>
+</div>
+
+<!-- NEW PHOTO MEMORIES PAGE -->
+
+<section id="memoriesPage">
+
+    <h1 class="memories-heading">This Year With You 💗</h1>
+
+    <p class="memories-subtitle">
+        A little collection of my favourite moments with you.
+        <br>
+        Every picture holds a memory I want to keep.
+    </p>
+
+    <div class="photo-gallery">
+
+        <div class="photo-card">
+            <img src="pictures/photo1.jpeg" alt="Memory 1">
+            <p class="photo-caption">Started the year with you ♡</p>
+        </div>
+
+        <div class="photo-card">
+            <img src="pictures/photo2.jpeg" alt="Memory 2">
+            <p class="photo-caption">Us, being us ♡</p>
+        </div>
+
+        <div class="photo-card">
+            <img src="pictures/photo3.jpeg" alt="Memory 3">
+            <p class="photo-caption">Cant wait to spend my whole life by your side ♡</p>
+        </div>
+
+        <div class="photo-card">
+            <img src="pictures/photo4.jpeg" alt="Memory 4">
+            <p class="photo-caption">LEverything you do matters to me ♡</p>
+        </div>
+
+        <div class="photo-card">
+            <img src="pictures/photo5.jpeg" alt="Memory 5">
+            <p class="photo-caption">   PLS STOP SUPPORTING ISRAEL!!!!</p>
+        </div>
+
+        <div class="photo-card">
+            <img src="pictures/photo6.jpeg" alt="Memory 6">
+            <p class="photo-caption">I love you babieeee ♡</p>
+        </div>
+
+    </div>
+
+    <div class="memories-ending">
+        And this is only the beginning...
+        <br>
+        Here's to another year of us. 💗
+    </div>
+
+</section>
+
+<script>
+
+/* ORIGINAL PARTY POPPERS */
+
+const popperColors = [
+    "#ff1744","#ff9800","#ffeb3b","#00c853",
+    "#2196f3","#e040fb","#ffffff","#ff4081"
+];
+
+for(let i=0;i<180;i++) {
+    const popper=document.createElement("div");
+    popper.className="popper";
+
+    const color=popperColors[Math.floor(Math.random()*popperColors.length)];
+    const left=Math.random()*100;
+    const top=Math.random()*100;
+
+    popper.style.setProperty("--color",color);
+    popper.style.setProperty("--rotation",Math.random()*360+"deg");
+    popper.style.setProperty("--delay",(1.5+Math.random()*2)+"s");
+    popper.style.left=left+"vw";
+    popper.style.top=top+"vh";
+    popper.innerHTML='<div class="cone"></div><div class="rim"></div>';
+
+    document.body.appendChild(popper);
+
+    setTimeout(()=>{
+        for(let j=0;j<8;j++) {
+            const piece=document.createElement("div");
+            piece.className="confetti";
+            piece.style.left=left+"vw";
+            piece.style.top=top+"vh";
+            piece.style.background=popperColors[
+                Math.floor(Math.random()*popperColors.length)
+            ];
+            piece.style.setProperty("--x",(Math.random()-.5)*150+"px");
+            piece.style.setProperty("--y",(Math.random()-.5)*150+"px");
+            document.body.appendChild(piece);
+            setTimeout(()=>piece.remove(),2000);
+        }
+    },1500+Math.random()*2000);
+
+    setTimeout(()=>popper.remove(),3000);
+}
+
+/* MAIN ELEMENTS */
+
+const blowButton=document.getElementById("blowButton");
+const cake=document.querySelector(".cake-container");
+const birthdayLetter=document.getElementById("birthdayLetter");
+const continueButton=document.getElementById("continueButton");
+const memoriesPage=document.getElementById("memoriesPage");
+
+/* ORIGINAL BLOW CANDLES ANIMATION */
+
+blowButton.addEventListener("click",()=>{
+    if(blowButton.disabled)return;
+
+    blowButton.disabled=true;
+    blowButton.style.display="none";
+
+    document.querySelectorAll(".candle").forEach(candle=>{
+        const flame=candle.querySelector(".flame");
+        const rect=flame.getBoundingClientRect();
+
+        flame.style.animation="none";
+        flame.style.transition="opacity .2s ease, transform .2s ease";
+        flame.style.opacity="0";
+        flame.style.transform="scale(0)";
+
+        for(let i=0;i<5;i++) {
+            const smoke=document.createElement("div");
+            smoke.className="smoke";
+            smoke.style.left=(rect.left+rect.width/2+(Math.random()*8-4))+"px";
+            smoke.style.top=(rect.top-5)+"px";
+            smoke.style.animationDelay=(i*.12)+"s";
+            document.body.appendChild(smoke);
+            setTimeout(()=>smoke.remove(),2500);
+        }
+    });
+
+    setTimeout(()=>{
+        const colors=[
+            "#ff1744","#ffeb3b","#00e5ff","#ffffff",
+            "#ff80ab","#7c4dff","#00c853","#ff9800"
+        ];
+
+        for(let i=0;i<300;i++) {
+            const piece=document.createElement("div");
+            piece.className="confetti";
+            piece.style.left="50vw";
+            piece.style.top="55vh";
+            piece.style.background=colors[Math.floor(Math.random()*colors.length)];
+            piece.style.width=(Math.random()*9+5)+"px";
+            piece.style.height=(Math.random()*13+5)+"px";
+            piece.style.setProperty("--x",(Math.random()-.5)*window.innerWidth*1.5+"px");
+            piece.style.setProperty("--y",(Math.random()-.5)*window.innerHeight*1.5+"px");
+            piece.style.animationDuration=(Math.random()*1.5+1.5)+"s";
+            document.body.appendChild(piece);
+            setTimeout(()=>piece.remove(),3500);
+        }
+
+        setTimeout(()=>cake.classList.add("cake-exit"),900);
+        setTimeout(()=>birthdayLetter.classList.add("show"),1900);
+
+    },650);
+});
+
+/* CONTINUE TO PHOTO GALLERY */
+
+continueButton.addEventListener("click",()=>{
+    birthdayLetter.style.display="none";
+    memoriesPage.classList.add("show");
+    document.body.style.overflow="hidden";
+});
+
+</script>
+
+</body>
+</html>
